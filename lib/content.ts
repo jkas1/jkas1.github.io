@@ -23,7 +23,7 @@ export const projects = [
     tag: "Travel Discovery Website",
     title: "Travelbook",
     desc: "An interactive travel discovery experience where users can explore 30 countries, filter destinations, save favorites, and browse detailed country guides with photography, live weather, and interactive maps.",
-    builtWith: ["React", "TypeScript", "JavaScript", "Vite", "React Router", "Mapbox GL","styled-components"] as const,
+    builtWith: ["React", "TypeScript", "JavaScript", "Vite", "React Router", "Mapbox GL", "styled-components"] as const,
     secondaryLink: { href: "https://gitshare.me/repo/c43cf257-2039-499e-b2d3-19e9605623a5", label: "GitHub" },
   },
   {

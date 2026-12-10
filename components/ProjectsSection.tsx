@@ -146,20 +146,15 @@ export function ProjectsSection() {
     <section id="work" className={`relative z-[1] ${SECTION_SPACE}`}>
       <div className={WRAP}>
         <ConstellationIcon className="section-icon-above max-lg:block lg:hidden" />
-        <div className="work-section-head work-section-head--decor items-start">
+        <p className="mono section-eyebrow">{"2 // Selected work"}</p>
+        <div className="relative mb-14">
           <ConstellationIcon
             decor
-            className="work-section-constellation pointer-events-none z-0 hidden opacity-95 lg:block"
+            className="pointer-events-none absolute top-0 right-0 z-0 hidden w-[clamp(160px,min(28vw,320px),320px)] translate-x-[6%] -translate-y-[38%] opacity-95 lg:block"
           />
-          <div className="relative z-[1] min-w-0">
-            <p className="mono section-eyebrow">{"2 // Selected work"}</p>
-            <h2 className="section-title m-0">
-              Personal <span className="scr">projects</span>
-            </h2>
-          </div>
-          <p className="work-intro relative z-[1] lg:shrink-0 lg:text-right">
-            Independent projects exploring modern front-end and full-stack development
-          </p>
+          <h2 className="section-title relative z-[1] m-0">
+            Personal <span className="scr">projects</span>
+          </h2>
         </div>
 
         <div className="work-prows">

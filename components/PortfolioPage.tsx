@@ -59,8 +59,7 @@ export function PortfolioPage() {
                 </h1>
                 <p className="hero-role heading-glow">Front-end Developer</p>
                 <p className="mx-auto mt-[clamp(8px,1.6vw,20px)] max-w-[560px] text-[clamp(16px,1.4vw,18px)] leading-relaxed text-body-copy">
-                  Five years turning design concepts and client requirements into responsive and accessible
-                  websites, from Figma prototypes and custom WordPress themes to modern React applications.
+                  I build accessible, responsive websites from design through launch, specializing in WordPress and modern front-end development.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3 max-sm:mx-auto max-sm:w-full max-sm:max-w-[min(100%,19rem)] max-sm:flex-col max-sm:items-stretch">
                   <Link
@@ -108,28 +107,30 @@ export function PortfolioPage() {
       <main id="main" className="relative z-[1]">
         <section id="about" className={`relative z-[1] ${SECTION_SPACE}`}>
           <div
-            className={`${WRAP} flex flex-col flex-wrap items-start gap-0 lg:gap-x-[72px] lg:gap-y-12 lg:flex-row lg:items-center`}
+            className={`${WRAP} about-columns grid grid-cols-1 items-start gap-5 sm:gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-[clamp(88px,10vw,176px)] lg:gap-y-0`}
           >
-            <PlanetIcon className="section-icon-above max-lg:block lg:hidden" />
-            <div className="min-w-0 w-full max-lg:flex-none lg:flex-[3_1_520px] lg:w-auto">
-              <p className="mono section-eyebrow">{"1 // About"}</p>
-              <h2 className="section-title max-lg:leading-[1]">
-                Get to <span className="scr">know me</span>
-              </h2>
-              <div className="flex flex-col gap-5 text-[17px] leading-[1.75] text-muted lg:gap-6 lg:leading-[1.8]">
-                <p className="m-0">
-                  {`I'm a Los Angeles-based front-end developer with a Bachelor's degree in Computer Science from California State University, Los Angeles.`}
-                </p>
-                <p className="m-0">
-                  {`For the past five years, I've worked at an internet marketing agency, where I contributed across the entire website development process. I translated design concepts into responsive layouts and prototypes, and built custom WordPress themes and Gutenberg blocks. I also improved accessibility, SEO, and performance through technical audits and targeted optimizations.`}
-                </p>
-                <p className="m-0">
-                  {`Beyond my professional WordPress experience, I've continued expanding my skills through independent projects with React, TypeScript, Vue, and Angular, building interactive web experiences and exploring modern front-end technologies.`}
-                </p>
-              </div>
-            </div>
-            <div className="hidden w-full min-w-0 justify-center lg:flex lg:flex-[1_1_420px] lg:min-w-[280px]">
-              <PlanetIcon className="opacity-95" />
+            <PlanetIcon className="about-icon-above section-icon-above max-lg:block lg:hidden" />
+            <span className="about-mast min-w-0 lg:w-max lg:max-w-full">
+              <span className="about-mast-head block">
+                <p className="mono section-eyebrow">{"1 // About"}</p>
+                <h2 className="section-title about-mast-title max-lg:leading-[1]">
+                  Get to <span className="scr">know me</span>
+                </h2>
+              </span>
+              <span className="about-mast-planet-wrap hidden lg:block">
+                <PlanetIcon className="about-mast-planet opacity-95" />
+              </span>
+            </span>
+            <div className="about-body min-w-0 w-full flex flex-col gap-5 text-base leading-[1.75] text-muted sm:text-[17px] lg:gap-6 lg:pt-1 lg:leading-[1.8]">
+              <p className="about-lead m-0 font-medium text-ink">
+                {`I'm a Los Angeles-based front-end developer focused on turning design into production-ready web experiences.`}
+              </p>
+              <p className="m-0">
+                {`For the past five years, I was at imFORZA, an internet marketing agency, contributing across the website development process from early planning through launch and ongoing support. I translated design concepts into responsive layouts and prototypes, built custom WordPress themes and Gutenberg blocks, and improved accessibility, SEO, and performance through audits and targeted optimizations.`}
+              </p>
+              <p className="m-0">
+                {`Beyond my professional WordPress experience, I've continued exploring modern front-end and full-stack development through independent projects using React, TypeScript, Vue, and Angular.`}
+              </p>
             </div>
           </div>
         </section>
@@ -147,7 +148,7 @@ export function PortfolioPage() {
               <SatelliteIcon className="mx-auto hidden shrink-0 opacity-95 lg:mx-0 lg:block" />
               <div className="max-w-[320px] shrink-0 text-left">
                 <p className="m-0 text-xl font-medium text-ink">imFORZA</p>
-                <p className="mt-1 text-[15px] text-muted">Internet Marketing Agency</p>
+                <p className="mt-1 text-base text-muted">Internet Marketing Agency</p>
                 <p className="mono mt-3.5 text-[12px] tracking-[0.16em] text-ice">AUG 2021 – NOV 2026</p>
               </div>
             </div>
@@ -164,7 +165,7 @@ export function PortfolioPage() {
                     <h3 className="m-0 mb-2.5 text-[clamp(18px,2.2vw,22px)] font-medium leading-tight text-ink">
                       {item.title}
                     </h3>
-                    <p className="m-0 text-[15px] leading-relaxed text-muted">{item.body}</p>
+                    <p className="m-0 text-base leading-relaxed text-muted">{item.body}</p>
                   </div>
                 </div>
               ))}
@@ -185,16 +186,13 @@ export function PortfolioPage() {
                 How I <span className="scr">build</span>
               </h2>
             </div>
-            <div className="flex flex-wrap gap-x-8 gap-y-11 sm:gap-x-10">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-11 sm:grid-cols-3 sm:gap-x-10">
               {toolkitGroups.map((g) => (
-                <div
-                  key={g.id}
-                  className="min-w-0 flex-[1_1_100%] border-t border-ice pt-[18px] sm:flex-[1_1_280px]"
-                >
+                <div key={g.id} className="min-w-0 border-t border-ice pt-[18px]">
                   <p className="mono toolkit-group-label m-0 mb-[18px] text-[11px] font-medium tracking-[0.22em] text-ice uppercase">
                     {`${g.id} // ${g.title}`}
                   </p>
-                  <ul className="mono m-0 list-none p-0 text-sm leading-8 text-ink">
+                  <ul className="toolkit-list mono m-0 list-none p-0 leading-8 text-ink">
                     {g.items.map((item) => (
                       <li key={item}>› {item}</li>
                     ))}

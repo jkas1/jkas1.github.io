@@ -55,6 +55,7 @@
 }
 
 :root {
+  --text-body: 1rem;
   --container: 1400px;
   --section-space: clamp(88px, 9vw, 144px);
   --ice: #8fb4ff;
@@ -146,6 +147,7 @@ html {
 body {
   @apply bg-bg text-ink antialiased;
   font-family: var(--font-body);
+  font-size: var(--text-body);
 }
 
 .sr-only {
@@ -462,12 +464,88 @@ h3.disp,
   display: none;
 }
 
+@media (min-width: 1024px) {
+  .about-mast-title {
+    white-space: nowrap;
+  }
+
+  .about-columns {
+    align-items: stretch;
+    justify-items: start;
+  }
+
+  .about-mast {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .about-mast-planet-wrap {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-top: clamp(6px, 1vw, 12px);
+  }
+
+  .about-mast-planet {
+    width: min(380px, 100%) !important;
+    max-width: 100%;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    line-height: 0;
+  }
+
+  .about-body {
+    width: 100%;
+    max-width: none;
+    text-wrap: pretty;
+  }
+}
+
+.about-lead {
+  font-size: clamp(18px, 0.35vw + 16px, 20px);
+  line-height: 1.72;
+}
+
+@media (min-width: 1024px) {
+  .about-lead {
+    line-height: 1.76;
+  }
+}
+
+.about-mast-planet svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  flex-shrink: 0;
+}
+
 @media (max-width: 1024px) {
   .icon.section-icon-above {
     display: block;
     width: min(50vw, 128px) !important;
     margin: 0 0 10px;
     opacity: 0.95;
+  }
+
+  #about .about-icon-above.icon.section-icon-above {
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    line-height: 0;
+  }
+
+  #about .about-icon-above svg {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
   }
 }
 
@@ -891,8 +969,15 @@ h3.disp,
 
 #work .work-tagline {
   margin: 10px 0 0;
-  font-size: 18px;
+  font-size: var(--text-body);
+  line-height: 1.75;
   color: var(--color-muted);
+}
+
+@media (min-width: 640px) {
+  #work .work-tagline {
+    font-size: 17px;
+  }
 }
 
 #work .work-stack {
@@ -1041,7 +1126,7 @@ h3.disp,
 #work .work-block-desc {
   margin: 5px 0 0;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.5;
   letter-spacing: normal;
   text-transform: none;
@@ -1056,33 +1141,7 @@ h3.disp,
   flex: 0 0 auto;
 }
 
-#work .work-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 64px;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 56px;
-}
-
-#work .work-section-head--decor {
-  position: relative;
-}
-
 @media (min-width: 1025px) {
-  #work .work-section-head--decor {
-    flex-wrap: nowrap;
-    align-items: center;
-  }
-
-  #work .work-section-constellation {
-    position: absolute;
-    top: 35%;
-    left: 60%;
-    width: clamp(170px, min(32vw, 300px), 300px);
-    transform: translate(-50%, -50%);
-  }
-
   #work .work-prow {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1101,26 +1160,6 @@ h3.disp,
   }
 }
 
-#work .work-section-head .section-eyebrow {
-  margin-bottom: 20px;
-}
-
-#work .work-intro {
-  margin: 0;
-  max-width: 300px;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--color-muted);
-}
-
-@media (max-width: 1024px) {
-  #work .work-intro {
-    flex: 1 1 100%;
-    width: 100%;
-    max-width: none;
-  }
-}
-
 #work a:focus-visible {
   outline: 2px solid var(--color-violet);
   outline-offset: 4px;
@@ -1135,6 +1174,10 @@ h3.disp,
   #work .work-link .go {
     transition: none;
   }
+}
+
+#toolkit .toolkit-list {
+  font-size: 0.875rem;
 }
 
 #toolkit .education-card-section {
@@ -1185,7 +1228,7 @@ h3.disp,
 
 #toolkit .education-card-honor {
   margin-top: 10px;
-  font-size: clamp(14px, 3.5vw, 15px);
+  font-size: var(--text-body);
   line-height: 1.5;
 }
 
@@ -1225,7 +1268,7 @@ h3.disp,
 
   #toolkit .education-card-honor {
     margin-top: 12px;
-    font-size: 15px;
+    font-size: var(--text-body);
   }
 
   #toolkit .education-card-divider {
