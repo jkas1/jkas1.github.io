@@ -72,7 +72,7 @@ export const experienceItems = [
   {
     n: "2",
     title: "Custom WordPress Development",
-    body: "Built custom WordPress themes from design prototypes using PHP, JavaScript, HTML, and SCSS, including classic and block-based themes with reusable templates and functionality.",
+    body: "Built custom WordPress themes using PHP, JavaScript, HTML, and SCSS, including classic and Full Site Editing block themes with reusable templates and patterns; leveraged AI-assisted tools to support coding and debugging.",
   },
   {
     n: "3",
@@ -92,12 +92,12 @@ export const experienceItems = [
   {
     n: "6",
     title: "Website Support & Maintenance",
-    body: "Troubleshot and resolved client website issues involving WordPress functionality, plugins, integrations, and site errors. Managed the team's HubSpot support queue to help maintain timely issue resolution.",
+    body: "Handled client website updates and support requests through HubSpot, troubleshooting WordPress, plugin, and integration issues, coordinating tickets with the appropriate team members, and keeping clients informed throughout the resolution process.",
   },
 ] as const;
 
 export const toolkitGroups = [
-  { id: "A", title: "Languages", items: ["PHP", "JavaScript", "TypeScript", "Python","HTML", "CSS", "SCSS"] },
+  { id: "A", title: "Languages & Backend", items: ["PHP", "JavaScript", "TypeScript", "HTML", "CSS", "SCSS", "Node.js", "Express", "MySQL"] },
   {
     id: "B",
     title: "Frontend Development",
@@ -105,22 +105,22 @@ export const toolkitGroups = [
   },
   {
     id: "C",
-    title: "Backend & Databases",
-    items: ["Node.js", "Express", "MySQL", "Microsoft SQL Server"],
+    title: "WordPress & Integrations",
+    items: ["WordPress", "Gutenberg", "WooCommerce", "Elementor", "ACF", "Gravity Forms", "Yoast SEO", "Jetpack", "Pressable", "IDX Broker", "iHomefinder"],
   },
   {
     id: "D",
-    title: "WordPress",
-    items: ["WordPress", "Gutenberg", "WooCommerce", "Elementor"],
+    title: "Testing & Development Tools",
+    items: ["Playwright", "Vite", "Vitest", "Git", "GitHub", "npm"],
   },
   {
     id: "E",
-    title: "Testing & Development Tools",
-    items: ["Playwright", "Vitest", "Git", "GitHub", "npm"],
+    title: "Design & Collaboration",
+    items: ["Figma", "Sketch", "HubSpot", "Basecamp"],
   },
   {
     id: "F",
-    title: "Design & Collaboration",
-    items: ["Figma", "Sketch", "HubSpot", "Basecamp"],
+    title: "AI-Assisted Development",
+    items: ["Grok Build", "Grok Bot Agents", "Claude Code", "ChatGPT", "Gemini"],
   },
 ] as const;
