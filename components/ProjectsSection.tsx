@@ -94,7 +94,7 @@ function ProjectRow({
             <Link
               href="#"
               className="work-link nl nl-ice"
-              aria-label={`${project.title}: GitHub repository (placeholder)`}
+              aria-label={`${project.title}: GitHub repository`}
             >
               GitHub <span className="go">↗</span>
             </Link>

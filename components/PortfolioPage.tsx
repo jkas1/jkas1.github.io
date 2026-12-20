@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { experienceItems, stats, toolkitGroups } from "@/lib/content";
+import { clientSites, experienceItems, stats, toolkitGroups } from "@/lib/content";
 import { SECTION_SPACE, WRAP } from "@/lib/layout";
 import {
   CometIcon,
@@ -87,9 +87,8 @@ export function PortfolioPage() {
               {stats.map((s, i) => (
                 <div
                   key={s.title}
-                  className={`stats-cell px-2 py-7 text-center sm:px-4 lg:py-8 ${
-                    i % 2 === 0 ? "sm:border-r sm:border-line" : ""
-                  } ${i < stats.length - 1 ? "lg:border-r lg:border-line" : ""}`}
+                  className={`stats-cell px-2 py-7 text-center sm:px-4 lg:py-8 ${i % 2 === 0 ? "sm:border-r sm:border-line" : ""
+                    } ${i < stats.length - 1 ? "lg:border-r lg:border-line" : ""}`}
                 >
                   <p className="disp m-0 mb-2 text-[clamp(1.15rem,1.65vw,1.65rem)] leading-snug tracking-[0.06em] text-ice">
                     {s.title}
@@ -170,6 +169,63 @@ export function PortfolioPage() {
                 </div>
               ))}
             </div>
+            <div className="client-sites mt-16 sm:mt-20">
+              <div className="client-sites-heading mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <h3 className="disp m-0 text-[clamp(30px,4vw,46px)] leading-none text-ink">
+                  Featured Client Websites
+                </h3>
+                <p className="mt-1 text-base text-muted">
+                  Examples of my WordPress work at imFORZA
+                </p>
+              </div>
+              <div className="client-sites-grid grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-2">
+                {clientSites.map((site) => (
+                  <article key={site.title} className="client-site-card group min-w-0">
+                    <div className="client-site-link block text-inherit no-underline">
+                      <Link
+                        href={site.href}
+                        target="_blank"
+                        rel="nofollow noopener noreferrer"
+                        aria-label={`Visit ${site.title} website`}
+                        className="block"
+                      >
+                        <div className="pshot client-site-shot">
+                          <img
+                            src={site.image}
+                            alt={`${site.title} website screenshot`}
+                          />
+                        </div>
+                      </Link>
+                      <div className="pt-5">
+                        <p className="mono m-0 mb-2 text-[10px] tracking-[0.22em] text-ice uppercase sm:text-[11px]">
+                          {site.tag}
+                        </p>
+                        <h4 className="disp m-0 text-[clamp(24px,2.6vw,34px)] leading-tight text-ink">
+                          <Link
+                            href={site.href}
+                            target="_blank"
+                            rel="nofollow noopener noreferrer"
+                            className="text-inherit no-underline"
+                            aria-label={`Visit ${site.title} website`}
+                          >
+                            {site.title} <span className="go" aria-hidden="true">↗</span>
+                          </Link>
+                        </h4>
+                        <p className="mt-3 mb-0 text-base leading-relaxed text-muted sm:text-[17px]">
+                          {site.desc}
+                        </p>
+                        <ul className="work-stack mono" aria-label="Tech stack">
+                          <li className="work-stack-label">Built with</li>
+                          {site.builtWith.map((tech) => (
+                            <li key={tech}>{tech}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -180,7 +236,7 @@ export function PortfolioPage() {
             <div className="relative mb-14">
               <CometIcon
                 decor
-                className="pointer-events-none absolute top-0 right-0 z-0 hidden w-[clamp(160px,min(28vw,320px),320px)] translate-x-[6%] -translate-y-[38%] opacity-95 lg:block"
+                className="pointer-events-none absolute top-0 right-[-75] z-0 hidden w-[clamp(160px,min(28vw,320px),320px)] translate-x-[6%] -translate-y-[38%] opacity-95 lg:block"
               />
               <h2 className="section-title relative z-[1]">
                 How I <span className="scr">build</span>
@@ -258,7 +314,7 @@ export function PortfolioPage() {
                   className="nl"
                   href="https://linkedin.com/in/juliekasparian"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                 >
                   LinkedIn ↗
                 </Link>
@@ -266,7 +322,7 @@ export function PortfolioPage() {
                   className="nl"
                   href="/static/Julie_Kasparian_Resume.pdf"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                 >
                   Resume ↗
                 </Link>
@@ -283,7 +339,7 @@ export function PortfolioPage() {
           className={`${WRAP} flex flex-col flex-wrap items-center justify-between gap-3 text-center sm:flex-row sm:items-center sm:text-left`}
         >
           <span>© {year} Julie Kasparian</span>
-          <span>Los Angeles, California</span>
+          <span>Los Angeles, CA</span>
         </div>
       </footer>
     </div>

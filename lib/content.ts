@@ -10,9 +10,9 @@ export const projects = [
     href: "https://moaa.xo.je/",
     image: "/images/portfolio/moaa.png",
     alt: "MOAA museum website screenshot",
-    tag: "Custom WordPress Block Theme",
+    tag: "WordPress Block Theme",
     title: "Museum of Ancient Arts",
-    desc: "A fully customized website for a fictional museum, built with WordPress Full Site Editing and custom collection management.",
+    desc: "A museum website concept built with a custom WordPress Full Site Editing block theme, featuring curated collections, detailed artwork pages, and reusable layouts.",
     builtWith: ["WordPress", "PHP", "JavaScript", "HTML", "CSS"] as const,
     secondaryLink: { href: "https://gitshare.me/repo/6be35562-f100-4c8b-8a49-d3c14ff0beaa", label: "GitHub" },
   },
@@ -30,7 +30,7 @@ export const projects = [
     href: "https://pot-it.onrender.com/",
     image: "/images/portfolio/pot-it.png",
     alt: "Pot It plant shop screenshot",
-    tag: "Full-Stack E-Commerce Website",
+    tag: "Full-Stack E-Commerce",
     title: "Pot It",
     desc: "A full-stack storefront for a fictional plant shop, featuring a browsable product catalog, category filtering, product details, cart management, and a simulated checkout experience.",
     builtWith: ["Angular", "TypeScript", "Node.js", "Express", "MySQL"] as const,
@@ -96,6 +96,25 @@ export const experienceItems = [
   },
 ] as const;
 
+export const clientSites = [
+  {
+    href: "https://www.highlimbcider.com/",
+    image: "/images/portfolio/hlc.png",
+    tag: "E-Commerce",
+    title: "High Limb Cider",
+    desc: "A custom block theme with Full Site Editing capabilities for a craft cidery's e-commerce store and taproom.",
+    builtWith: ["WordPress", "PHP", "JavaScript", "HTML", "SCSS", "Gulp.js", "WooCommerce", "ACF", "Mapbox GL", "HubSpot", "Gravity Forms", "Yoast SEO"] as const,
+  },
+  {
+    href: "https://www.lindamay.com/",
+    image: "/images/portfolio/lmpg.png",
+    tag: "Luxury Real Estate",
+    title: "Linda May Properties Group",
+    desc: "A custom classic theme for a luxury real estate brokerage, featuring property listings and custom content management.",
+    builtWith: ["WordPress", "PHP", "JavaScript", "HTML", "SCSS", "Gulp.js", "Custom Content Types", "Gravity Forms", "Yoast SEO"] as const,
+  },
+] as const;
+
 export const toolkitGroups = [
   { id: "A", title: "Languages & Backend", items: ["PHP", "JavaScript", "TypeScript", "HTML", "CSS", "SCSS", "Node.js", "Express", "MySQL"] },
   {
@@ -111,7 +130,7 @@ export const toolkitGroups = [
   {
     id: "D",
     title: "Testing & Development Tools",
-    items: ["Playwright", "Vite", "Vitest", "Git", "GitHub", "npm"],
+    items: ["Playwright", "Gulp.js", "Vite", "Vitest", "Git", "GitHub", "npm"],
   },
   {
     id: "E",

@@ -732,7 +732,7 @@ h3.disp,
 }
 
 .pshot {
-  @apply relative block aspect-[3/2] overflow-hidden border border-line bg-bg2 transition-[box-shadow,border-color] duration-300;
+  @apply relative block overflow-hidden border border-line bg-bg2 transition-[box-shadow,border-color] duration-300;
 }
 .pshot img {
   @apply block size-full object-cover object-top grayscale contrast-110 brightness-90 transition-[transform,filter] duration-500;
@@ -823,11 +823,6 @@ h3.disp,
   .shoot {
     display: none;
   }
-}
-
-#work .work-prows {
-  border-bottom: 1px solid var(--color-line);
-  overflow: visible;
 }
 
 #work .work-prow {
@@ -980,7 +975,8 @@ h3.disp,
   }
 }
 
-#work .work-stack {
+#work .work-stack,
+#experience .client-site-card .work-stack  {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -990,7 +986,8 @@ h3.disp,
   padding: 0;
 }
 
-#work .work-stack li {
+#work .work-stack li,
+#experience .client-site-card .work-stack li {
   padding: 5px 10px;
   border: 1px solid var(--color-line);
   font-size: 11px;
@@ -999,7 +996,8 @@ h3.disp,
   color: var(--color-ink);
 }
 
-#work .work-stack .work-stack-label {
+#work .work-stack .work-stack-label,
+#experience .client-site-card .work-stack .work-stack-label {
   padding: 0 6px 0 0;
   border: 0;
   color: var(--color-muted);
@@ -1176,6 +1174,52 @@ h3.disp,
   }
 }
 
+#experience .client-sites-grid {
+  align-items: start;
+}
+
+#experience .client-site-card {
+  min-width: 0;
+}
+
+#experience .client-site-link {
+  text-decoration: none;
+}
+
+#experience .client-site-shot {
+  aspect-ratio: 16 / 10;
+}
+
+#experience .client-site-link:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 5px;
+}
+
+#experience .client-site-card:hover .pshot,
+#experience .client-site-link:focus-visible .pshot {
+  border-color: var(--color-ice);
+  box-shadow: var(--box-shadow-card-hover);
+}
+
+#experience .client-site-card:hover .pshot::after,
+#experience .client-site-card:hover .pshot::before,
+#experience .client-site-link:focus-visible .pshot::after,
+#experience .client-site-link:focus-visible .pshot::before {
+  opacity: 0;
+}
+
+#experience .client-site-card:hover .go,
+#experience .client-site-link:focus-visible .go {
+  transform: translate(4px, -4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #experience .client-site-card .pshot,
+  #experience .client-site-card .go {
+    transition: none;
+  }
+}
+
 #toolkit .toolkit-list {
   font-size: 0.875rem;
 }
@@ -1189,7 +1233,7 @@ h3.disp,
   flex-direction: column;
   align-items: stretch;
   width: 100%;
-  gap: 0;
+  gap: clamp(20px, 4.5vw, 28px);
 }
 
 #toolkit .education-card-col {
@@ -1199,13 +1243,16 @@ h3.disp,
 }
 
 #toolkit .education-card-divider {
-  display: none;
+  display: block;
+  width: 100%;
+  margin: clamp(20px, 4.5vw, 28px) 0;
+  border-top: 1px dashed var(--color-line);
 }
 
 #toolkit .education-card-col--school {
-  margin-top: clamp(20px, 4.5vw, 28px);
-  padding-top: clamp(20px, 4.5vw, 28px);
-  border-top: 1px dashed var(--color-line);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 #toolkit .education-card-label {
@@ -1284,5 +1331,11 @@ h3.disp,
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  #toolkit .education-card-divider {
+    margin: 0;
   }
 }
